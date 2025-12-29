@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SharePoint Formatting Deployment Manifest",
+  "type": "object",
+  "required": ["module", "site", "targets"],
+  "properties": {
+    "module": {
+      "type": "string",
+      "description": "Logical module name (e.g. ewidencja)"
+    },
+    "site": {
+      "type": "object",
+      "required": ["hostname", "path"],
+      "properties": {
+        "hostname": { "type": "string" },
+        "path": { "type": "string" }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "list", "file"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "column",
+              "view",
+              "row",
+              "tile",
+              "calendar",
+              "form",
+              "command-bar"
+            ]
+          },
+          "list": { "type": "string" },
+          "field": { "type": "string" },
+          "view": { "type": "string" },
+          "contentType": { "type": "string" },
+          "file": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "column" } } },
+            "then": { "required": ["field"] }
+          },
+          {
+            "if": { "properties": { "type": { "enum": ["view", "row", "tile", "calendar"] } } },
+            "then": { "required": ["view"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "form" } } },
+            "then": { "required": ["contentType"] }
+          }
+        ]
+      }
+    }
+  }
+}

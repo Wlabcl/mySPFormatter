@@ -1,0 +1,15 @@
+{
+  "module": "inwestycji/calendar",
+  "site": {
+    "hostname": "sblgroupspzoo.sharepoint.com",
+    "path": "/sites/inwestycji"
+  },
+  "targets": [
+    {
+      "type": "view",
+      "list": "calendar",
+      "view": "AllItems",
+      "file": "AllItems.json"
+    }
+  ]
+}

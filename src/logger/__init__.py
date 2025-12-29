@@ -10,7 +10,7 @@ date_shtamp = str(date_now.date())
 
 folder = "logs"
 os.makedirs(folder, exist_ok=True)  # создаём папку, если её нет
-filename = f"sp_formatter{date_shtamp}.log"
+filename = f"sp_formatter_{date_shtamp}.log"
 log_path = os.path.join(folder, filename)
 
 logger = logging.getLogger("SPFormatterLogger")

@@ -1,0 +1,12 @@
+{
+  "name": "sp-formatting-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "watch": "gulp",
+    "build": "gulp"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1"
+  }
+}

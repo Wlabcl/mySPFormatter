@@ -1,5 +1,7 @@
 # Виртуальное окружение
 .venv/
+package-lock.json
+node_modules/
 
 # Кэш и мусор Python
 __pycache__/
